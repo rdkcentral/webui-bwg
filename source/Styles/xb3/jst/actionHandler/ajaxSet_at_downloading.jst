@@ -31,15 +31,24 @@ if (isset($_POST['FileName']) && isset($_POST['UserInputPassword'])) {
 	$Filename = $_POST['FileName'];
 	$Password = $_POST['UserInputPassword'];
 	$output = []; //Fail by default
+	LogStr(" : webui_event:save_restore_config_input filename=" + json_encode($Filename) + " password=" + json_encode($Password));
+
 	if(preg_match('/^[a-zA-Z0-9]{8,20}$/', $Password)==1 && preg_match('/^.*[a-z].*$/', $Password)==1 && preg_match('/^.*[A-Z].*$/', $Password)==1 && preg_match('/^.*[0-9].*$/', $Password)==1 && preg_match('/^[a-zA-Z0-9]{3,63}$/', $Filename)==1) {
+                LogStr(" : webui_event:save_restore_config_exec_start");
                 $command = "/usr/bin/save_restore_config save"+" "+escapeshellarg($Filename)+" "+escapeshellarg($Password);
+                LogStr(" : webui_event:save_restore_config bin called");
                 $output = exec($command);
         }
+        else {
+                LogStr(" : webui_event:save_restore_config filename password validation failed");
+        }
 	$saveStatus = -1;
+        LogStr(" : webui_event:save_restore_config_output output=" + json_encode($output) + " output_length=" + $output.length);
         if ($output.length > 0) {
 				// ONE_STACK device-mode checks may print log messages before the final numeric status, so use the last output line as the command result
                 $saveStatus = Number(trim($output[$output.length -1]));
         }
+        LogStr(" : webui_event:save_restore_config_status saveStatus=" + $saveStatus);
         if ($saveStatus != 0) {
                 LogStr(" : webui_event:save_restore_config_failed");
         } else {
