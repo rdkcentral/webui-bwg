@@ -202,7 +202,7 @@ $(document).ready(function() {
 						if($enableSrv == "true") {
 							if ($iclass=="") {$iclass="odd";} else {$iclass="";}
 							$name = getStr("Device.X_CISCO_COM_DDNS.Service."+$i+".ServiceName");
-							$escapedName = htmlspecialchars($name, 0, 'UTF-8');
+							$escapedName = htmlspecialchars($name, ENT_NOQUOTES, 'UTF-8').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 							$username = getStr("Device.X_CISCO_COM_DDNS.Service."+$i+".Username");
 							$username = htmlspecialchars($username, ENT_NOQUOTES, 'UTF-8');
 							$password = getStr("Device.X_CISCO_COM_DDNS.Service."+$i+".Password");

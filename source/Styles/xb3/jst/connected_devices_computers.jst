@@ -704,8 +704,8 @@
  	}
         $dev_name = $offlinePrivateNetworkHost[$x.toString()]['HostNameRaw'];
         $mac_addr = $offlinePrivateNetworkHost[$x.toString()]['PhysAddress'];
-        $devNameAttr = htmlspecialchars($dev_name, 0, 'UTF-8');
-        $disconnectData = htmlspecialchars(json_encode({"dev_name": $dev_name, "mac_addr": $mac_addr}), 0, 'UTF-8');
+        $devNameAttr = htmlspecialchars($dev_name, ENT_NOQUOTES, 'UTF-8').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        $disconnectData = htmlspecialchars(json_encode({"dev_name": $dev_name, "mac_addr": $mac_addr}), ENT_NOQUOTES, 'UTF-8').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
         $AddrSrc  = $offlinePrivateNetworkHost[$x.toString()]['AddressSource'];
                 if($offlinePrivateNetworkHost[$x.toString()]['Blocked']) $style = "&nbsp;";
                 else $style = "<input type='button' id='offline-X-" +$k+ "' value='X' tabindex='0' title=\"remove computer named "+$devNameAttr+"\" name='"+$disconnectData+"' class=\"btn confirm private\"></input>";
@@ -836,7 +836,7 @@
                                 $frequency_band = (strstr($frequency_band,"5G")) ? "5G" : "2.4G";
                                 $WiFiType = "Wi-Fi "+ $frequency_band;
                         }
-                        $disconnectData = htmlspecialchars(json_encode({"gre_ssid": $gre_ssid, "dev_name": $HostnameRaw, "mac_addr": $MACAddress}), 0, 'UTF-8');
+                        $disconnectData = htmlspecialchars(json_encode({"gre_ssid": $gre_ssid, "dev_name": $HostnameRaw, "mac_addr": $MACAddress}), ENT_NOQUOTES, 'UTF-8').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 
                         if($i % 2) $odd = "";
                                         else $odd = " class='odd'";
