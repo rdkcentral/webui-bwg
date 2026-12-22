@@ -44,8 +44,6 @@ $jsConfig = $_POST['configInfo'];
 $arConfig = json_decode($jsConfig, true);
 //print_r($arConfig);
 
-$i = $arConfig['ssid_number'];  //when pair, select the first WPS enabled SSID
-
 // this method for only restart a certain SSID
 
 if ("wps_enabled" == $arConfig['target'])
