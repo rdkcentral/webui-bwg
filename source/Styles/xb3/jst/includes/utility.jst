@@ -40,7 +40,7 @@ function php_getstr($str)
 
 function getFirstUpstreamIpInterface(){
         $fistUSif = "";
-        $wanManagerVersion = getStr("Device.X_RDK_WanManager.Version");
+        $wanManagerVersion = getStr("Device.X_RDK_WanManager.DMLVersion");
         if($wanManagerVersion < 1.5) {
               $fistUSif = getStr("com.cisco.spvtg.ccsp.pam.Helper.FirstUpstreamIpInterface");
         }
@@ -1067,7 +1067,7 @@ function getBrandProductName(){
 */
 function current_operationalMode()
 {
-        if(getStr("Device.X_RDK_WanManager.Version") < 1.5){
+        if(getStr("Device.X_RDK_WanManager.DMLVersion") < 1.5){
                   $selectedOperationalMode=getStr("Device.X_RDKCENTRAL-COM_EthernetWAN.SelectedOperationalMode");
                   }
         else{
